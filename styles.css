@@ -28,6 +28,13 @@ a:focus-visible {
   color: #f186b8;
 }
 
+.nav-toggle,
+.mobile-nav-button,
+.mobile-nav-scrim,
+.mobile-nav-close {
+  display: none;
+}
+
 .page {
   position: relative;
   width: 880px;
@@ -418,20 +425,53 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+.subpage-copy p + p,
+.subpage-copy p + .link-list {
+  margin-top: 12px;
+}
+
+.link-list {
+  margin-left: 18px;
+  color: #363636;
+}
+
+.inline-button {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #a23a55;
+  color: #fff;
+  background-color: #a23a55;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.inline-button:hover,
+.inline-button:focus-visible {
+  color: #fff;
+  background-color: #6c383a;
+}
+
 @media (max-width: 760px) {
+  html,
   body {
-    background-size: 100% 6px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: #fff;
+    font-size: 16px;
   }
 
   .page {
     width: 100%;
-    min-height: 0;
-    padding-bottom: 32px;
+    min-height: 100vh;
+    padding-bottom: 36px;
+    overflow-x: hidden;
   }
 
   .top,
   .breadlist,
-  .leftsection,
   .mainsection {
     position: relative;
     top: auto;
@@ -440,34 +480,169 @@ a:focus-visible {
 
   .top {
     width: 100%;
-    height: 190px;
+    height: 188px;
     background-position: top left;
-    background-size: auto 190px;
+    background-size: 730px auto;
   }
 
   .brand {
-    top: 16px;
-    left: 18px;
-    width: min(476px, calc(100% - 36px));
+    top: 52px;
+    left: 22px;
+    width: calc(100% - 46px);
+    height: auto;
   }
 
   .brand-main {
-    font-size: 58px;
+    align-items: center;
+    font-size: clamp(34px, 10vw, 48px);
+    white-space: nowrap;
+  }
+
+  .brand-globe {
+    width: clamp(48px, 14vw, 64px);
+    height: clamp(48px, 14vw, 64px);
+    margin-left: 7px;
+    transform: translateY(2px);
+  }
+
+  .nav-toggle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .mobile-nav-button {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1003;
+    display: block;
+    width: 42px;
+    height: 36px;
+    border: 1px solid #fff;
+    background-color: #a23a55;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .mobile-nav-button span,
+  .mobile-nav-close span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mobile-nav-button::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    width: 20px;
+    height: 2px;
+    background-color: #fff;
+    box-shadow: 0 7px 0 #fff, 0 14px 0 #fff;
+  }
+
+  .mobile-nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    background-color: rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+  }
+
+  .nav-toggle:checked ~ .mobile-nav-scrim {
+    display: block;
   }
 
   .breadlist {
-    margin: -24px 20px 18px;
+    margin: 8px 18px 18px 22px;
     display: inline-block;
   }
 
-  .leftsection,
   .mainsection {
     width: auto;
-    margin: 0 20px;
+    margin: 0 22px;
+  }
+
+  .leftsection {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1002;
+    width: 248px;
+    height: 100vh;
+    margin: 0;
+    padding: 64px 18px 28px 30px;
+    overflow-y: auto;
+    background: #f1e2e8;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.24);
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+  }
+
+  .nav-toggle:checked ~ .leftsection {
+    transform: translateX(0);
+  }
+
+  .mobile-nav-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: block;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(162, 58, 85, 0.35);
+    background-color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+  }
+
+  .mobile-nav-close::before,
+  .mobile-nav-close::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 6px;
+    width: 15px;
+    height: 2px;
+    background-color: #a23a55;
+  }
+
+  .mobile-nav-close::before {
+    transform: rotate(45deg);
+  }
+
+  .mobile-nav-close::after {
+    transform: rotate(-45deg);
+  }
+
+  .content-nav,
+  .other-nav {
+    width: 190px;
+  }
+
+  .menu-item span:last-child {
+    font-size: 104%;
+  }
+
+  .small-link,
+  .text-link,
+  .leaflet,
+  .download {
+    max-width: 100%;
   }
 
   .mainsection {
-    margin-top: 28px;
+    margin-top: 30px;
   }
 
   .maintitle {
@@ -483,6 +658,7 @@ a:focus-visible {
   .subpage-item {
     min-height: 0;
     margin-left: 0;
+    padding-right: 0;
   }
 
   .work-thumb,

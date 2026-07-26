@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>nihility</title>
+  <link rel="icon" type="image/png" href="../assets/images/lumi-icon.png">
   <meta name="description" content="Nihility Leaflet at Nihility.org.">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -17,11 +18,16 @@
       </a>
     </header>
 
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle site navigation">
+    <label class="mobile-nav-button" for="nav-toggle"><span>Menu</span></label>
+    <label class="mobile-nav-scrim" for="nav-toggle" aria-hidden="true"></label>
+
     <div class="breadlist">
       <a href="../index.html">Nihility</a> &gt;&gt; Nihility Leaflet
     </div>
 
     <aside class="leftsection" aria-label="Site navigation">
+      <label class="mobile-nav-close" for="nav-toggle"><span>Close</span></label>
       <nav class="content-nav" aria-label="Content">
         <h2 class="contitle"><span class="square" aria-hidden="true"></span>Content</h2>
         <a class="menu-item about-us" href="../about_us/index.html"><span class="menu-icon" aria-hidden="true"></span><span>About Us</span></a>
@@ -40,7 +46,7 @@
         <a class="text-link privacy" href="../privacy_policy/index.html">Privacy Policy</a>
 
         <a class="leaflet" href="../nihility_leaflet/index.html" aria-current="page">Nihility <span>Leaflet</span> <span class="pdf">PDF</span></a>
-        <a class="download" href="../nihility_leaflet/index.html" aria-current="page">DOWNLOAD</a>
+        <a class="download" href="../assets/files/jebat.pdf" download>DOWNLOAD</a>
       </nav>
 
       <p class="copyright">&copy; Web Nihility, 2026</p>
@@ -51,7 +57,7 @@
       <article class="subpage-item">
         <h2 class="catetitle">Nihility Leaflet</h2>
         <div class="subpage-copy">
-          <p>soon enough</p>
+          <p><a class="inline-button" href="../assets/files/jebat.pdf" download>Download PDF</a></p>
         </div>
       </article>
     </main>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>nihility</title>
+  <link rel="icon" type="image/png" href="assets/images/lumi-icon.png">
   <meta name="description" content="Nihility.org works archive and latest updates.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,14 +18,19 @@
       </a>
     </header>
 
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle site navigation">
+    <label class="mobile-nav-button" for="nav-toggle"><span>Menu</span></label>
+    <label class="mobile-nav-scrim" for="nav-toggle" aria-hidden="true"></label>
+
     <div class="breadlist">
-      <a href="index.html">Nihility</a> &gt;&gt; latest
+      <a href="index.html">Nihility</a> &gt;&gt; About Us
     </div>
 
     <aside class="leftsection" aria-label="Site navigation">
+      <label class="mobile-nav-close" for="nav-toggle"><span>Close</span></label>
       <nav class="content-nav" aria-label="Content">
         <h2 class="contitle"><span class="square" aria-hidden="true"></span>Content</h2>
-        <a class="menu-item about-us" href="about_us/index.html"><span class="menu-icon" aria-hidden="true"></span><span>About Us</span></a>
+        <a class="menu-item about-us" href="index.html" aria-current="page"><span class="menu-icon" aria-hidden="true"></span><span>About Us</span></a>
         <a class="menu-item nsfw" href="nsfw_works/index.html"><span class="menu-icon" aria-hidden="true"></span><span>NSFW Works</span></a>
         <a class="menu-item sfw" href="sfw_works/index.html"><span class="menu-icon" aria-hidden="true"></span><span>SFW Works</span></a>
         <a class="menu-item socials" href="socials/index.html"><span class="menu-icon" aria-hidden="true"></span><span>Socials</span></a>
@@ -40,45 +46,23 @@
         <a class="text-link privacy" href="privacy_policy/index.html">Privacy Policy</a>
 
         <a class="leaflet" href="nihility_leaflet/index.html">Nihility <span>Leaflet</span> <span class="pdf">PDF</span></a>
-        <a class="download" href="nihility_leaflet/index.html">DOWNLOAD</a>
+        <a class="download" href="assets/files/jebat.pdf" download>DOWNLOAD</a>
       </nav>
 
       <p class="copyright">&copy; Web Nihility, 2026</p>
     </aside>
 
-    <main class="mainsection" id="latest">
-      <h1 class="maintitle">Latest</h1>
-
-      <article class="latest-item" id="latest-work-01">
-        <a class="catetitle" href="#latest-work-01">soon</a>
-        <a class="work-thumb" href="#latest-work-01" aria-label="soon placeholder">
-          <span>soon</span>
-        </a>
-        <div class="arctxt">
-          <p class="work-kicker">soon</p>
-          <p>soon</p>
-        </div>
-      </article>
-
-      <article class="latest-item" id="latest-work-02">
-        <a class="catetitle" href="#latest-work-02">soon</a>
-        <a class="work-thumb" href="#latest-work-02" aria-label="soon placeholder">
-          <span>soon</span>
-        </a>
-        <div class="arctxt">
-          <p class="work-kicker">soon</p>
-          <p>soon</p>
-        </div>
-      </article>
-
-      <article class="latest-item" id="latest-work-03">
-        <a class="catetitle" href="#latest-work-03">soon</a>
-        <a class="work-thumb" href="#latest-work-03" aria-label="soon placeholder">
-          <span>soon</span>
-        </a>
-        <div class="arctxt">
-          <p class="work-kicker">soon</p>
-          <p>soon</p>
+    <main class="mainsection">
+      <h1 class="maintitle">About Us</h1>
+      <article class="subpage-item">
+        <h2 class="catetitle">About Us</h2>
+        <div class="subpage-copy">
+          <p>We are a small team, who enjoys the act of giving, and the cause of joy and happyness.
+                We mainly started translating out of curiosity, and the urge to learn the japanese language.
+                And what is better, than some <b>hard</b>, hands on experience, while you can also
+                cause a little happyness!
+                Hope you are all enjoying our works, and hey!? Hit us up on discord if you have any questions,
+                suggestions, or just want to hang out.</p>
         </div>
       </article>
     </main>
